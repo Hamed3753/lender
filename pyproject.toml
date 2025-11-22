@@ -14,7 +14,8 @@ dependencies = [
     "ipython (>=9.6.0,<10.0.0)",
     "djangorestframework (>=3.16.1,<4.0.0)",
     "faker (>=37.12.0,<38.0.0)",
-    "model-bakery (>=1.20.5,<2.0.0)"
+    "model-bakery (>=1.20.5,<2.0.0)",
+    "pydantic (>=2.0.0,<3.0.0)",
 ]
 
 [build-system]
@@ -26,3 +27,8 @@ package-mode = false
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "lender.settings"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--strict-markers --tb=short"
+testpaths = ["apps"]
